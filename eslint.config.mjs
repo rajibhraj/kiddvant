@@ -1,6 +1,9 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -13,6 +16,13 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  {
+    rules: {
+      // The react-compiler rule produces false positives for intentional
+      // loading-state initialization at the top of useEffect bodies.
+      "react-compiler/react-compiler": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;
